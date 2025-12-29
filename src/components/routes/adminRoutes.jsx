@@ -1,5 +1,5 @@
 import React from "react";
-import { Route } from "react-router-dom";
+import { Navigate, Route } from "react-router-dom";
 import Dashboard from "../admin/Dashboard";
 import ProtectedRoute from "../auth/ProtectedRoute";
 import Login from "../auth/Login";
@@ -10,15 +10,13 @@ import UpdatePassword from "../user/UpdatePassword";
 import UserList from "../admin/UserList";
 import RolePermissionManager from "../admin/RolePermissionManager";
 import RoleList from "../admin/RoleList";
-import FlightList from "../admin/FlightList";
-import FlightTypeList from "../admin/FlightTypeList";
-import AirportList from "../admin/AirportList";
-import BookingList from "../admin/BookingList";
-import AddBookingForm from "../admin/AddBookingForm";
-import BookingView from "../admin/BookingView";
-import LeadList from "../admin/LeadList";
-import FacilityList from "../admin/FacilityList";
-import FlightCategoryList from "../admin/FlightCategoryList";
+import ModelList from "../admin/models/ModelList";
+import PricingList from "../admin/pricing/PricingList";
+//import Settings from "../../pages/admin/Settings";
+//import Masters from "../../pages/admin/Masters";
+import Settings from "../../pages/admin/settings/SettingsLayout";
+import Masters from "../../pages/admin/masters/Masters";
+import UserApprovalList from "../pages/admin/users/UserApprovalList";
 
 const adminRoutes = () => {
   return (
@@ -97,74 +95,76 @@ const adminRoutes = () => {
         }
       />
       <Route
-        path="/admin/flights"
+        path="/admin/users"
         element={
           <ProtectedRoute>
-            <FlightList />
+            <UserApprovalList />
           </ProtectedRoute>
         }
       />
       <Route
-        path="/admin/flight-types"
+        path="/admin/models"
         element={
           <ProtectedRoute>
-            <FlightTypeList />
+            <ModelList />
           </ProtectedRoute>
         }
       />
       <Route
-        path="/admin/airports"
+        path="/admin/plans"
         element={
           <ProtectedRoute>
-            <AirportList />
+            <PricingList />
           </ProtectedRoute>
         }
       />
-      <Route
-        path="/admin/bookings"
+
+      {/* <Route
+        path="/admin/settings"
         element={
           <ProtectedRoute>
-            <BookingList />
+            <Settings />
+          </ProtectedRoute>
+        }
+      /> */}
+      <Route
+        path="/admin/masters"
+        element={<Navigate to="/admin/masters/languages" replace />}
+      />
+      <Route
+        path="/admin/masters/:type"
+        element={
+          <ProtectedRoute>
+            <Masters />
           </ProtectedRoute>
         }
       />
+      {/* Master Settings */}
       <Route
-        path="/admin/bookings/add"
+        path="/admin/settings"
+        element={<Navigate to="/admin/settings/platform" replace />}
+      />
+
+      <Route
+        path="/admin/settings/:section"
         element={
           <ProtectedRoute>
-            <AddBookingForm />
+            <Settings />
           </ProtectedRoute>
         }
       />
+
+      {/* Masters */}
       <Route
-        path="/admin/bookings/:id"
-        element={
-          <ProtectedRoute>
-            <BookingView />
-          </ProtectedRoute>
-        }
+        path="/admin/masters"
+        element={<Navigate to="/admin/masters/languages" replace />}
       />
+
       <Route
-        path="/admin/leads"
+        path="/admin/masters/:type"
         element={
           <ProtectedRoute>
-            <LeadList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/facilities"
-        element={
-          <ProtectedRoute>
-            <FacilityList />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/admin/flight-categories"
-        element={
-          <ProtectedRoute>
-            <FlightCategoryList />
+            <Masters />
           </ProtectedRoute>
         }
       />

@@ -44,7 +44,22 @@ export const authApi = createApi({
         logout: builder.query({
             query: () => "/logout",
         }),
+
+        sendOtp: builder.mutation({
+            query: (data) => ({
+                url: "/send-otp",
+                method: "POST",
+                body: data, // { email } or { phone }
+            }),
+        }),
+        verifyOtp: builder.mutation({
+            query: (data) => ({
+                url: "/verify-otp",
+                method: "POST",
+                body: data, // { email/phone, otp }
+            }),
+        }),
     })
 })
 
-export const { useLoginMutation, useRegisterMutation, useLazyLogoutQuery } = authApi;
+export const { useLoginMutation, useRegisterMutation, useLazyLogoutQuery, useSendOtpMutation, useVerifyOtpMutation } = authApi;

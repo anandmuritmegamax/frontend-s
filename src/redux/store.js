@@ -3,13 +3,12 @@ import userReducer from "./features/userSlice"
 import { authApi } from "./api/authApi";
 import { userApi } from "./api/userApi";
 import { adminApi } from "./api/adminApi";
-import { flightApi } from "./api/flightApi";
-import { flightTypeApi } from "./api/flightTypeApi";
-import { airportApi } from "./api/airportApi";
-import { bookingApi } from "./api/bookingApi";
-import { leadApi } from "./api/leadApi";
-import { facilityApi } from "./api/facilityApi";
-import { flightCategoryApi } from "./api/flightCategoryApi";
+import { modelApi } from "./api/modelApi";
+import { cloudinaryApi } from "./api/cloudinaryApi";
+import { pricingApi } from "./api/pricingApi";
+import { masterApi } from "./api/masterApi";
+import { settingsApi } from "./api/settingsApi";
+
 
 export const store = configureStore({
     reducer: {
@@ -17,14 +16,12 @@ export const store = configureStore({
         [authApi.reducerPath]: authApi.reducer,
         [userApi.reducerPath]: userApi.reducer,
         [adminApi.reducerPath]: adminApi.reducer,
-        [flightApi.reducerPath]: flightApi.reducer,
-        [flightTypeApi.reducerPath]: flightTypeApi.reducer,
-        [airportApi.reducerPath]: airportApi.reducer,
-        [bookingApi.reducerPath]: bookingApi.reducer,
-        [leadApi.reducerPath]: leadApi.reducer,
-        [facilityApi.reducerPath]: facilityApi.reducer,
-        [flightCategoryApi.reducerPath]: flightCategoryApi.reducer,
+        [modelApi.reducerPath]: modelApi.reducer,
+        [cloudinaryApi.reducerPath]: cloudinaryApi.reducer,
+        [pricingApi.reducerPath]: pricingApi.reducer,
+        [masterApi.reducerPath]: masterApi.reducer,
+        [settingsApi.reducerPath]: settingsApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
-        getDefaultMiddleware().concat([authApi.middleware, userApi.middleware, adminApi.middleware, flightApi.middleware, flightTypeApi.middleware, airportApi.middleware, bookingApi.middleware, leadApi.middleware, facilityApi.middleware, flightCategoryApi.middleware])
+        getDefaultMiddleware().concat([authApi.middleware, userApi.middleware, adminApi.middleware, modelApi.middleware, cloudinaryApi.middleware, pricingApi.middleware, masterApi.middleware, settingsApi.middleware]),
 })

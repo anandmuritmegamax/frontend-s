@@ -6,13 +6,38 @@ import {
 import toast from "react-hot-toast";
 import DataTable from "react-data-table-component";
 import AddUserForm from "./AddUserForm";
+import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 const UserList = () => {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const autoSearch = params.get("search"); // email or name
+  const autoOpen = params.get("open"); // "true"
+
   const { data, isLoading, error, refetch } = useGetUsersQuery();
   const [deleteUser] = useDeleteUserMutation();
   const [showAddForm, setShowAddForm] = useState(false);
   const [editUser, setEditUser] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+
+  useEffect(() => {
+    if (autoSearch) {
+      setSearchTerm(autoSearch.toLowerCase());
+    }
+    if (autoOpen === "true" && data?.users) {
+      const foundUser = data.users.find(
+        (u) =>
+          u.email === autoSearch ||
+          u.name.toLowerCase() === autoSearch.toLowerCase()
+      );
+
+      if (foundUser) {
+        setEditUser(foundUser);
+        setShowAddForm(true);
+      }
+    }
+  }, [autoSearch, autoOpen, data]);
 
   // Handle user deletion with confirmation
   const handleDelete = async (userId) => {

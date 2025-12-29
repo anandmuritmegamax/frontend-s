@@ -16,6 +16,7 @@ function Layout() {
   // const userRoutes = useUserRoutes();
 
   const isLoginOrRegisterPage =
+    location.pathname === "/" ||
     location.pathname === "/admin/login" ||
     location.pathname === "/register" ||
     location.pathname === "/password/forgot" ||
@@ -27,6 +28,7 @@ function Layout() {
       <Toaster position="top-center" />
       {isLoginOrRegisterPage ? (
         <Routes>
+          <Route path="/" element={<Login />} />
           <Route path="/admin/login" element={<Login position="center center" />} />
           <Route path="/register" element={<Register />} />
           <Route path="/password/forgot" element={<ForgotPassword />} />

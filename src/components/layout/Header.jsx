@@ -1,18 +1,39 @@
 import React from "react";
 import { useGetMeQuery } from "../../redux/api/userApi";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useLazyLogoutQuery } from "../../redux/api/authApi";
+import { clearUser } from "../../redux/features/userSlice";
+import toast from "react-hot-toast";
 
 const Header = () => {
+  const dispatch = useDispatch();
+
   const navigate = useNavigate();
   const { isLoading } = useGetMeQuery();
   const [logout] = useLazyLogoutQuery();
   const { user } = useSelector((state) => state.auth);
-  const logoutHandler = () => {
-    logout();
-    navigate(0);
+
+  const logoutHandler = async () => {
+    try {
+      await logout().unwrap(); // call your API (if any)
+    } catch (err) {
+      console.error("Logout API error:", err);
+    }
+
+    // Clear Redux state
+    dispatch(clearUser());
+
+    // Show message
+    toast.success("Logged out successfully");
+
+    // Redirect to login page
+    navigate("/admin/login");
   };
+  // const logoutHandler = () => {
+  //   logout();
+  //   navigate(0);
+  // };
   return (
     <div className="main-header">
       <div className="main-header-logo">
@@ -375,7 +396,7 @@ const Header = () => {
                       <div className="dropdown-divider"></div>
                       <Link
                         className="dropdown-item"
-                        to="/admin/login"
+                        to="#"
                         onClick={logoutHandler}
                       >
                         Logout

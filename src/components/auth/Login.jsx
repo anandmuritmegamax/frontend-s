@@ -24,7 +24,7 @@ const Login = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
-    login({ email, password });
+    login({ email, password, isAdminLogin: true });
   };
 
   return (
@@ -43,7 +43,7 @@ const Login = () => {
                 }}
               />
             </div>
-            <h3 className="text-center mb-">Welcome Back 👋</h3>
+            <h3 className="text-center mb-3">Welcome Back 👋</h3>
 
             <form onSubmit={submitHandler}>
               <div className="mb-3">

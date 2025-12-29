@@ -295,67 +295,8 @@ const Sidebar = () => {
                 <p>Dashboard</p>
               </Link>
             </li>
-            {hasPermission(permissions, "manage_permissions") && (
-              <li className="nav-item">
-                <Link
-                  to="/admin/permissions"
-                  className="collapsed"
-                  aria-expanded="false"
-                >
-                  <i className="fas fa-list"></i>
-                  <p>Create Menu/Permissions</p>
-                </Link>
-              </li>
-            )}
-            {hasPermission(permissions, "manage_roles") && (
-              <li className="nav-item">
-                <Link
-                  to="/admin/roles"
-                  className="collapsed"
-                  aria-expanded="false"
-                >
-                  <i className="fas fa-user"></i>
-                  <p>Manage Roles</p>
-                </Link>
-              </li>
-            )}
-            {hasPermission(permissions, "manage_user") && (
-              <li className="nav-item">
-                <Link
-                  to="/admin/users"
-                  className="collapsed"
-                  aria-expanded="false"
-                >
-                  <i className="fas fa-users"></i>
-                  <p>Manage Users</p>
-                </Link>
-              </li>
-            )}
-            {hasPermission(permissions, "manage_flight_categories") && (
-              <li className="nav-item">
-                <Link
-                  to="/admin/flight-categories"
-                  className="collapsed"
-                  aria-expanded="false"
-                >
-                  <i className="fas fa-plane"></i>
-                  <p>Manage Flights Categories</p>
-                </Link>
-              </li>
-            )}
-            {hasPermission(permissions, "manage_flight_types") && (
-              <li className="nav-item">
-                <Link
-                  to="/admin/flight-types"
-                  className="collapsed"
-                  aria-expanded="false"
-                >
-                  <i className="fas fa-plane"></i>
-                  <p>Manage Flight Types</p>
-                </Link>
-              </li>
-            )}
-            {hasPermission(permissions, "manage_flight") && (
+
+            {/* {hasPermission(permissions, "manage_flight") && (
               <li className="nav-item">
                 <Link
                   to="/admin/flights"
@@ -363,11 +304,12 @@ const Sidebar = () => {
                   aria-expanded="false"
                 >
                   <i className="fas fa-plane"></i>
-                  <p>Manage Flights</p>
+                  <p>Deals and Offers</p>
                 </Link>
               </li>
-            )}
-            {hasPermission(permissions, "manage_airports") && (
+            )} */}
+
+            {/* {hasPermission(permissions, "manage_airports") && (
               <li className="nav-item">
                 <Link
                   to="/admin/airports"
@@ -375,7 +317,7 @@ const Sidebar = () => {
                   aria-expanded="false"
                 >
                   <i className="fas fa-plane-departure"></i>
-                  <p>Manage Airports</p>
+                  <p>Airports</p>
                 </Link>
               </li>
             )}
@@ -387,7 +329,19 @@ const Sidebar = () => {
                   aria-expanded="false"
                 >
                   <i className="fas fa-plane-departure"></i>
-                  <p>Manage Bookings</p>
+                  <p>Bookings</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_deals") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/empty-legs"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-tags"></i>
+                  <p>Deals and Offers</p>
                 </Link>
               </li>
             )}
@@ -399,11 +353,95 @@ const Sidebar = () => {
                   aria-expanded="false"
                 >
                   <i className="fas fa-user"></i>
-                  <p>Manage Leads</p>
+                  <p>Leads</p>
                 </Link>
               </li>
             )}
-            {hasPermission(permissions, "manage_facilities") && (
+            {hasPermission(permissions, "manage_flight_categories") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/flight-categories"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-plane"></i>
+                  <p>Flights Categories</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_flight_types") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/flight-types"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-plane"></i>
+                  <p>Flight Details</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_user") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/users"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-users"></i>
+                  <p>Users</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_pilots") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/pilots"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-users"></i>
+                  <p>Pilots</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_transactions") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/razorpay/transactions"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-users"></i>
+                  <p>Transactions</p>
+                </Link>
+              </li>
+            )} */}
+            {hasPermission(permissions, "manage_permissions") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/permissions"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-list"></i>
+                  <p>Menu/Permissions</p>
+                </Link>
+              </li>
+            )}
+            {hasPermission(permissions, "manage_roles") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/roles"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-user"></i>
+                  <p>Roles</p>
+                </Link>
+              </li>
+            )}
+            {/* {hasPermission(permissions, "manage_facilities") && (
               <li className="nav-item">
                 <Link
                   to="/admin/facilities"
@@ -411,10 +449,138 @@ const Sidebar = () => {
                   aria-expanded="false"
                 >
                   <i className="fas fa-cloud"></i>
-                  <p>Manage Facilities</p>
+                  <p>Facilities</p>
                 </Link>
               </li>
             )}
+            {hasPermission(permissions, "manage_price_settings") && (
+              <li className="nav-item">
+                <Link
+                  to="/admin/price-settings"
+                  className="collapsed"
+                  aria-expanded="false"
+                >
+                  <i className="fas fa-rupee-sign"></i>
+                  <p>Price Settings</p>
+                </Link>
+              </li>
+            )} */}
+            <li className="nav-item">
+              <Link
+                to="/admin/users"
+                className="collapsed"
+                aria-expanded="false"
+              >
+                <i className="fas fa-rupee-sign"></i>
+                <p>User Approvals</p>
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
+                to="/admin/models"
+                className="collapsed"
+                aria-expanded="false"
+              >
+                <i className="fas fa-rupee-sign"></i>
+                <p>Models</p>
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link
+                to="/admin/plans"
+                className="collapsed"
+                aria-expanded="false"
+              >
+                <i className="fas fa-tags"></i>
+                <p>Pricing Plans</p>
+              </Link>
+            </li>
+            {/* MASTER SETTINGS */}
+            <li className="nav-item">
+              <a data-bs-toggle="collapse" href="#settingsMenu">
+                <i className="fas fa-cogs"></i>
+                <p>Master Settings</p>
+                <span className="caret"></span>
+              </a>
+              <div className="collapse" id="settingsMenu">
+                <ul className="nav nav-collapse">
+                  <li>
+                    <Link to="/admin/settings/platform">Platform</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/model">Model Profile</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/pricing">Pricing & Plans</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/payments">Payments</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/location">
+                      Location & Geography
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/media">Media Rules</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/seo">SEO</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/email">Email</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/security">Security</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/legal">Legal</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/settings/features">Feature Toggles</Link>
+                  </li>
+                </ul>
+              </div>
+            </li>
+
+            {/* MASTERS */}
+            <li className="nav-item">
+              <a data-bs-toggle="collapse" href="#mastersMenu">
+                <i className="fas fa-database"></i>
+                <p>Masters</p>
+                <span className="caret"></span>
+              </a>
+              <div className="collapse" id="mastersMenu">
+                <ul className="nav nav-collapse">
+                  <li>
+                    <Link to="/admin/masters/languages">Languages</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/skills">Skills</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/bodyTypes">Body Types</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/eyeColors">Eye Colors</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/hairColors">Hair Colors</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/skinTones">Skin Tones</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/availableFor">Available For</Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/masters/experienceLevels">
+                      Experience Levels
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </li>
           </ul>
         </div>
       </div>
